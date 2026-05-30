@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ที่ดิน 4 ไร่ — ย่านศูนย์กลางธุรกิจ หาดป่าตอง | เอกสารนำเสนอนักลงทุน</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #C9A84C; --gold-light: #E8C97A; --gold-deep: #8B6914;
+  --navy: #06111F; --navy-mid: #0D2140; --navy-light: #142D52; --navy-panel: #0A1A30;
+  --text-light: #E8E4DA; --text-muted: rgba(232,228,218,0.55);
+  --border-gold: rgba(201,168,76,0.25); --border-light: rgba(255,255,255,0.08);
+  --pad: clamp(1.25rem, 5vw, 4rem);
+}
+html { scroll-behavior: smooth; }
+body { 
+  font-family: 'Sarabun', sans-serif; 
+  background: var(--navy); 
+  color: var(--text-light); 
+  overflow-x: hidden; 
+  line-height: 1.7;
+  width: 100%;
+  max-width: 100vw;
+  word-wrap: break-word;
+}
+img, svg { max-width: 100%; }
+::-webkit-scrollbar { width: 4px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold-deep); border-radius: 3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--pad); height: 60px;
+  background: rgba(6,17,31,0.96); backdrop-filter: blur(14px);
+  border-bottom: 0.5px solid var(--border-gold);
+}
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; line-height: 1; }
+.nav-logo span { display: block; font-size: 8px; letter-spacing: 3px; color: rgba(201,168,76,0.5); font-family: 'Sarabun', sans-serif; font-weight: 300; margin-top: 1px; }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a { font-size: 11px; color: var(--text-muted); text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta { font-size: 11px; font-weight: 500; color: var(--gold); border: 0.5px solid var(--gold); padding: 6px 14px; text-decoration: none; white-space: nowrap; transition: all .2s; }
+.nav-cta:hover { background: var(--gold); color: var(--navy); }
+/* Mobile nav */
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.nav-hamburger span { display: block; width: 22px; height: 1.5px; background: var(--gold); transition: all .3s; }
+.mobile-menu { display: none; position: fixed; top: 60px; left: 0; right: 0; background: rgba(6,17,31,0.98); backdrop-filter: blur(14px); border-bottom: 0.5px solid var(--border-gold); z-index: 199; padding: 1.5rem var(--pad); flex-direction: column; gap: 0; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { display: block; font-size: 15px; color: var(--text-muted); text-decoration: none; padding: 0.75rem 0; border-bottom: 0.5px solid var(--border-light); transition: color .2s; }
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-menu .nav-cta { margin-top: 1rem; text-align: center; padding: 12px; border: 0.5px solid var(--gold); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: clamp(90px, 15vw, 130px) var(--pad) clamp(3rem, 8vw, 5rem);
+  background: linear-gradient(160deg, #06111F 0%, #0D2140 50%, #06111F 100%);
+}
+.hero-grid-lines {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);
+  background-size: 50px 50px;
+}
+.hero-glow { position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle,rgba(201,168,76,0.06) 0%,transparent 70%); pointer-events: none; }
+.hero-content { position: relative; z-index: 2; width: 100%; }
+.hero-eyebrow { font-size: 10px; font-weight: 400; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 1rem; opacity: 0; animation: fadeUp .8s .1s ease both; }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 10vw, 88px); font-weight: 300; line-height: 1.0; color: #fff; margin-bottom: 0.4rem; opacity: 0; animation: fadeUp .9s .2s ease both; }
+.hero-title em { font-style: italic; color: var(--gold-light); }
+.hero-title-sub { font-size: clamp(16px, 4vw, 28px); font-weight: 300; color: var(--text-muted); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp .9s .3s ease both; }
+.hero-desc { font-size: clamp(13px, 3.5vw, 15px); font-weight: 300; color: var(--text-muted); max-width: 560px; line-height: 1.9; margin-bottom: 2rem; opacity: 0; animation: fadeUp .9s .4s ease both; }
+
+/* Hero KPIs */
+.hero-kpis { display: flex; flex-wrap: wrap; gap: 0; opacity: 0; animation: fadeUp .9s .5s ease both; }
+.hero-kpi { padding: 1.25rem 1.5rem; border: 0.5px solid var(--border-gold); border-right: none; position: relative; flex: 1; min-width: 100px; }
+.hero-kpi:last-child { border-right: 0.5px solid var(--border-gold); }
+.hero-kpi::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+.kpi-num { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 5vw, 36px); font-weight: 500; color: var(--gold); line-height: 1; }
+.kpi-label { font-size: 10px; font-weight: 400; color: var(--text-muted); margin-top: 4px; }
+
+/* Price panel — inline on mobile */
+.hero-price-panel {
+  margin-top: 2rem; padding: 1.5rem; opacity: 0; animation: fadeUp 1s .65s ease both;
+  background: rgba(201,168,76,0.05); border: 0.5px solid var(--border-gold); position: relative;
+  display: none; /* shown on mobile */
+}
+.hero-price-panel::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg,var(--gold),transparent); }
+.hero-price-label { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 0.4rem; text-transform: uppercase; }
+.hero-price { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 8vw, 52px); font-weight: 600; color: var(--gold); line-height: 1; }
+.hero-price-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.hero-yield { font-size: 13px; color: var(--text-light); margin-top: 1rem; }
+.hero-yield strong { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--gold-light); display: block; }
+
+/* Floating right panel — desktop only */
+.hero-right {
+  position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%);
+  text-align: right; z-index: 2;
+  opacity: 0; animation: fadeRight 1s .6s ease both;
+}
+.hero-right .hero-price-label { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; }
+.hero-right .hero-price { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; color: var(--gold); line-height: 1; }
+.hero-right .hero-price-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.hero-divider { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold), transparent); margin: 1.25rem auto; }
+.hero-yield-r { font-size: 13px; color: var(--text-light); }
+.hero-yield-r strong { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--gold-light); display: block; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeRight { from{opacity:0;transform:translateY(-50%) translateX(22px)} to{opacity:1;transform:translateY(-50%) translateX(0)} }
+
+/* ── SECTIONS ── */
+section { padding: clamp(3rem, 10vw, 6rem) var(--pad); position: relative; }
+section:nth-child(even) { background: var(--navy-panel); }
+.section-tag { font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px; }
+.section-tag::before { content: ''; width: 28px; height: 0.5px; background: var(--gold); flex-shrink: 0; }
+.section-title { font-size: clamp(24px, 6vw, 48px); font-weight: 300; line-height: 1.25; color: #fff; margin-bottom: 0.75rem; }
+.section-title em { font-style: normal; color: var(--gold-light); font-weight: 500; }
+.section-lead { font-size: clamp(13px, 3.5vw, 15px); font-weight: 300; color: var(--text-muted); line-height: 1.9; margin-bottom: 2.5rem; }
+
+/* ── PROPERTY OVERVIEW ── */
+.property-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.prop-facts { display: flex; flex-direction: column; }
+.prop-fact { display: flex; justify-content: space-between; align-items: baseline; padding: 0.875rem 0; border-bottom: 0.5px solid var(--border-light); gap: 0.75rem; flex-wrap: wrap; }
+.prop-fact:first-child { border-top: 0.5px solid var(--border-light); }
+.fact-label { font-size: 12px; font-weight: 400; color: var(--text-muted); flex-shrink: 0; }
+.fact-value { font-size: 14px; font-weight: 500; color: var(--text-light); text-align: right; word-break: break-word; }
+.fact-value.gold { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 20px; }
+
+.location-card { background: linear-gradient(135deg,rgba(201,168,76,0.06),rgba(201,168,76,0.02)); border: 0.5px solid var(--border-gold); padding: 1.5rem; position: relative; }
+.location-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg,var(--gold),transparent); }
+.location-title { font-size: 15px; font-weight: 500; color: var(--gold); margin-bottom: 1.25rem; }
+.location-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 0.875rem; }
+.loc-icon { width: 26px; height: 26px; border: 0.5px solid var(--border-gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px; }
+.loc-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.loc-text strong { color: var(--text-light); display: block; font-size: 13px; font-weight: 500; }
+
+.map-visual { position: relative; height: auto; aspect-ratio: 5/3; background: linear-gradient(135deg,#0D2140,#06111F); border: 0.5px solid var(--border-gold); overflow: hidden; margin-top: 1.5rem; }
+.map-visual svg { width: 100%; height: 100%; display: block; }
+
+.note-box { background: rgba(201,168,76,0.06); border: 0.5px solid var(--border-gold); border-left: 2px solid var(--gold); padding: 1rem 1.25rem; font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-top: 1rem; }
+.note-box strong { color: var(--gold-light); }
+
+/* ── SCENARIOS ── */
+.scenarios-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; background: var(--border-gold); border: 0.5px solid var(--border-gold); }
+.scenario-card { background: var(--navy); padding: 2rem 1.5rem; position: relative; overflow: hidden; transition: background .3s; }
+.scenario-card:hover { background: var(--navy-light); }
+.scenario-card.featured { background: linear-gradient(135deg,#0D2140,#142D52); }
+.scenario-card.featured::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gold); }
+.sc-badge { font-size: 10px; font-weight: 600; padding: 3px 10px; margin-bottom: 0.875rem; display: inline-block; }
+.sc-badge.rec { background: var(--gold); color: var(--navy); }
+.sc-badge.alt { background: rgba(201,168,76,0.15); color: var(--gold); border: 0.5px solid var(--border-gold); }
+.sc-icon { font-size: 26px; margin-bottom: 0.75rem; }
+.sc-name { font-size: clamp(18px, 4vw, 24px); font-weight: 500; color: #fff; margin-bottom: 0.4rem; }
+.sc-gfa { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.875rem; border-left: 2px solid var(--gold-deep); padding-left: 10px; }
+.sc-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.25rem; }
+.sc-metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; padding-top: 1.25rem; border-top: 0.5px solid var(--border-light); }
+.sc-metric-val { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 4vw, 22px); font-weight: 500; color: var(--gold); }
+.sc-metric-lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+/* ── FINANCIALS ── */
+.fin-section { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; min-width: 0; }
+/* Horizontal Scroll Table Wrapper */
+.table-scroll { 
+  width: 100%; 
+  overflow-x: auto; 
+  -webkit-overflow-scrolling: touch; 
+  border: 0.5px solid var(--border-gold); 
+  background: var(--navy); 
+}
+.table-scroll table { min-width: 560px; width: 100%; border-collapse: collapse; font-size: 13px; }
+thead tr { border-bottom: 0.5px solid var(--border-gold); background: rgba(201,168,76,0.05); }
+th { padding: 12px 10px; font-size: 11px; font-weight: 500; color: var(--gold); text-align: left; white-space: nowrap; }
+td { padding: 12px 10px; color: var(--text-muted); border-bottom: 0.5px solid rgba(255,255,255,0.05); font-size: 13px; white-space: nowrap; }
+.best-row td { color: var(--text-light); background: rgba(201,168,76,0.05); }
+.best-row td:first-child { border-left: 2px solid var(--gold); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.highlight { color: var(--gold); font-weight: 500; }
+
+.table-hint { font-size: 11px; color: var(--gold); margin-top: 0.75rem; display: none; text-align: right; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+
+.irr-chart { display: flex; flex-direction: column; gap: 14px; }
+.irr-header { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 12px; flex-wrap: wrap; gap: 4px; }
+.irr-name { color: var(--text-muted); }
+.irr-value { color: var(--gold); font-weight: 500; }
+.irr-track { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+.irr-fill { height: 100%; background: linear-gradient(90deg,var(--gold-deep),var(--gold)); border-radius: 2px; width: 0; transition: width 1.5s cubic-bezier(.4,0,.2,1); }
+
+/* ── HEIGHT LAW ── */
+.height-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+.height-card { padding: 2rem 1.5rem; border: 0.5px solid var(--border-light); position: relative; text-align: center; }
+.height-before { opacity: 0.6; }
+.height-after { border-color: var(--border-gold); background: rgba(201,168,76,0.04); }
+.height-after::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg,transparent,var(--gold),transparent); }
+.h-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+.h-val { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 12vw, 72px); font-weight: 300; line-height: 1; color: #fff; }
+.h-val.gold { color: var(--gold); }
+.h-unit { font-size: clamp(16px, 4vw, 20px); }
+.h-sub { font-size: 12px; color: var(--text-muted); margin-top: 0.5rem; }
+.h-gfa { font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 5vw, 26px); color: var(--gold-light); margin-top: 0.75rem; }
+.h-uplift { display: flex; align-items: center; justify-content: center; gap: 1.5rem; padding: 1.25rem 1.5rem; background: rgba(201,168,76,0.08); border: 0.5px solid var(--border-gold); flex-wrap: wrap; }
+.h-uplift-arrow { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 10vw, 52px); color: var(--gold); flex-shrink: 0; }
+.h-uplift-text { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+.h-uplift-text strong { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 6vw, 32px); color: var(--gold); display: block; line-height: 1.1; }
+
+/* ── RISK ── */
+.risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-light); border: 0.5px solid var(--border-light); }
+.risk-item { background: var(--navy); padding: 1.5rem 1.25rem; }
+.risk-level { font-size: 10px; font-weight: 600; padding: 3px 10px; display: inline-block; margin-bottom: 0.75rem; }
+.risk-level.low { background: rgba(99,153,34,0.15); color: #8BC34A; border: 0.5px solid rgba(99,153,34,0.3); }
+.risk-level.med { background: rgba(239,159,39,0.15); color: #EF9F27; border: 0.5px solid rgba(239,159,39,0.3); }
+.risk-level.high { background: rgba(226,75,74,0.15); color: #E24B4A; border: 0.5px solid rgba(226,75,74,0.3); }
+.risk-name { font-size: clamp(15px, 3.5vw, 18px); font-weight: 500; color: #fff; margin-bottom: 0.4rem; }
+.risk-desc { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+
+/* ── TIMELINE ── */
+.timeline { position: relative; }
+.tl-line { position: absolute; left: 110px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1)); }
+.tl-item { display: grid; grid-template-columns: 110px 32px 1fr; align-items: start; margin-bottom: 2.5rem; position: relative; }
+.tl-date { font-size: 11px; font-weight: 500; color: var(--gold); padding-top: 3px; text-align: right; padding-right: 20px; }
+.tl-dot-wrap { display: flex; flex-direction: column; align-items: center; }
+.tl-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--gold); border: 2px solid var(--navy); box-shadow: 0 0 10px rgba(201,168,76,0.4); flex-shrink: 0; margin-top: 4px; }
+.tl-content { padding-left: 20px; }
+.tl-title { font-size: clamp(16px, 4vw, 20px); font-weight: 500; color: #fff; margin-bottom: 0.25rem; }
+.tl-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+/* ── VERDICT ── */
+.verdict-section { background: linear-gradient(160deg,#0D2140,#06111F,#0D2140); text-align: center; padding: clamp(4rem, 12vw, 8rem) var(--pad); position: relative; overflow: hidden; }
+.verdict-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle,rgba(201,168,76,0.08) 0%,transparent 70%); pointer-events: none; }
+.verdict-eyebrow { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+.verdict-title { font-size: clamp(30px, 8vw, 64px); font-weight: 300; color: #fff; line-height: 1.2; margin-bottom: 1rem; }
+.verdict-title em { font-style: normal; color: var(--gold-light); font-weight: 500; }
+.verdict-desc { font-size: clamp(13px, 3.5vw, 15px); font-weight: 300; color: var(--text-muted); max-width: 600px; margin: 0 auto 2.5rem; line-height: 1.9; }
+.verdict-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 0; margin-bottom: 2.5rem; }
+.v-stat { padding: 1.5rem 2rem; border: 0.5px solid var(--border-gold); position: relative; min-width: 130px; }
+.v-stat::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 20px; height: 1px; background: var(--gold); }
+.v-num { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 7vw, 44px); font-weight: 500; color: var(--gold); line-height: 1; }
+.v-lbl { font-size: 10px; color: var(--text-muted); margin-top: 5px; }
+.verdict-rec { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--navy); font-size: clamp(12px, 3vw, 14px); font-weight: 600; letter-spacing: 1px; padding: 14px 28px; }
+.verdict-rec::before { content: '★'; }
+.verdict-rec::after { content: '★'; }
+
+/* ── CONTACT ── */
+.contact-section { background: var(--navy-panel); padding: clamp(3rem, 8vw, 5rem) var(--pad); border-top: 0.5px solid var(--border-gold); }
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.contact-logo { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 7vw, 40px); font-weight: 600; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.4rem; }
+.contact-tagline { font-size: 12px; letter-spacing: 1px; color: var(--text-muted); }
+.contact-divider { width: 40px; height: 1px; background: var(--gold); margin: 1.25rem 0; }
+.contact-info-list { display: flex; flex-direction: column; gap: 0.875rem; }
+.contact-info-item { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.ci-label { font-size: 11px; color: var(--text-muted); width: 65px; flex-shrink: 0; padding-top: 2px; }
+.ci-value { font-size: 15px; color: var(--text-light); flex: 1; word-break: break-word; }
+.disclaimer { font-size: 11px; color: rgba(232,228,218,0.3); line-height: 1.8; margin-top: 2rem; border-top: 0.5px solid var(--border-light); padding-top: 1.5rem; }
+
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.summary-box { text-align: center; padding: 1.25rem 1rem; background: rgba(201,168,76,0.05); border: 0.5px solid rgba(201,168,76,0.15); }
+.summary-box-val { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 5vw, 28px); color: var(--gold); line-height: 1; }
+.summary-box-lbl { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+.gold-rule { width: 100%; height: 0.5px; background: linear-gradient(90deg,transparent,var(--gold),transparent); }
+
+/* ── SCROLL ANIMATIONS ── */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ════════════════════════════════════════════════
+   RESPONSIVE — TABLET  ≤ 1024px
+════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero-right { display: none; }
+  .hero-price-panel { display: block; }
+  .hero-content { max-width: 100%; }
+}
+
+/* ════════════════════════════════════════════════
+   RESPONSIVE — MOBILE  ≤ 768px
+════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* Nav */
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+
+  /* Hero */
+  .hero-kpis { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-kpi { border-right: 0.5px solid var(--border-gold) !important; }
+
+  /* Two-col → single col */
+  .property-layout,
+  .fin-section,
+  .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+
+  /* Scenarios 2-col → 1-col */
+  .scenarios-grid { grid-template-columns: 1fr; }
+
+  /* Risk 3-col → 1-col */
+  .risk-grid { grid-template-columns: 1fr; }
+
+  /* Height compare 2-col → 1-col */
+  .height-compare { grid-template-columns: 1fr; }
+
+  /* Timeline — compact */
+  .tl-line { left: 0; }
+  .tl-item { grid-template-columns: 30px 1fr; gap: 0; }
+  .tl-date { display: none; }
+  .tl-dot-wrap { margin-right: 0; }
+  .tl-content { padding-left: 1rem; }
+  /* Add date as label inside content */
+  .tl-item .tl-date-mobile { display: block; font-size: 10px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.25rem; }
+
+  /* Verdict stats */
+  .verdict-stats { flex-direction: column; align-items: center; }
+  .v-stat { width: 100%; max-width: 300px; border: 0.5px solid var(--border-gold) !important; }
+
+  /* Table hint (Shows only on mobile to indicate scrolling) */
+  .table-hint { display: block; }
+
+  /* H uplift */
+  .h-uplift { flex-direction: column; text-align: center; gap: 1rem; }
+
+  /* Section padding */
+  section { padding: 3rem var(--pad); }
+  .verdict-section { padding: 4rem var(--pad); }
+  .contact-section { padding: 3rem var(--pad); }
+}
+
+/* ════════════════════════════════════════════════
+   RESPONSIVE — SMALL MOBILE  ≤ 480px (VERTICAL STACKING)
+════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  :root { --pad: 1.1rem; }
+
+  .hero-kpis { grid-template-columns: 1fr 1fr; }
+  .hero-kpi { padding: 1rem; }
+  .hero-price { font-size: 32px; }
+
+  /* Vertical Text Stacking for Property Facts */
+  .prop-fact { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  .fact-value { text-align: left; }
+
+  /* Vertical Text Stacking for Scenarios Metrics */
+  .sc-metrics { grid-template-columns: 1fr; gap: 0.875rem; }
+  .sc-metrics > div { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+  .sc-metrics > div:last-child { border-bottom: none; padding-bottom: 0; }
+  .sc-metric-lbl { margin-top: 0; }
+  .sc-metric-val { font-size: 17px; }
+
+  /* Vertical Text Stacking for Contact Info */
+  .contact-info-item { flex-direction: column; gap: 0.25rem; margin-bottom: 0.5rem; }
+  .ci-label { width: auto; color: var(--gold); }
+  .contact-info-list { gap: 1rem; }
+
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+
+  .h-val { font-size: 48px; }
+  .h-gfa { font-size: 18px; }
+
+  .verdict-rec { padding: 12px 20px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Joe Collection<span>อสังหาริมทรัพย์</span></div>
+  <ul class="nav-links">
+    <li><a href="#overview">ภาพรวม</a></li>
+    <li><a href="#scenarios">รูปแบบพัฒนา</a></li>
+    <li><a href="#financials">ตัวเลขการเงิน</a></li>
+    <li><a href="#height">ศักยภาพสูง</a></li>
+    <li><a href="#timeline">แผนดำเนินการ</a></li>
+    <li><a href="#contact">ติดต่อ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">สอบถามข้อมูล</a>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="เมนู">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#overview" onclick="closeMenu()">01 — ภาพรวมทรัพย์สิน</a>
+  <a href="#scenarios" onclick="closeMenu()">02 — รูปแบบการพัฒนา</a>
+  <a href="#financials" onclick="closeMenu()">03 — แบบจำลองทางการเงิน</a>
+  <a href="#height" onclick="closeMenu()">04 — ผังเมือง 60 เมตร</a>
+  <a href="#risk" onclick="closeMenu()">05 — ความเสี่ยง</a>
+  <a href="#timeline" onclick="closeMenu()">06 — แผนดำเนินการ</a>
+  <a href="#contact" class="nav-cta" onclick="closeMenu()">ติดต่อสอบถาม →</a>
+</div>
+
+<div class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">เอกสารลงทุนฉบับลับ · 2568</div>
+    <div class="hero-title"><em>ที่ดิน 4 ไร่</em></div>
+    <div class="hero-title-sub">แปลงมุมถนน ย่าน CBD หาดป่าตอง ภูเก็ต</div>
+    <div class="hero-desc">โอกาสทองที่หาได้ยากยิ่ง — ที่ดินมุมถนน 6,400 ตร.ม. ติดถนนสองสาย ใจกลาง CBD ป่าตอง พร้อมรายได้ทันที และศักยภาพเพิ่มมูลค่ามหาศาลจากกฎหมายผังเมืองใหม่</div>
+    <div class="hero-kpis">
+      <div class="hero-kpi"><div class="kpi-num">6,400</div><div class="kpi-label">ตร.ม. รวม</div></div>
+      <div class="hero-kpi"><div class="kpi-num">฿72M</div><div class="kpi-label">รายได้ต่อปี</div></div>
+      <div class="hero-kpi"><div class="kpi-num">60 ม.</div><div class="kpi-label">ความสูงที่เสนอ</div></div>
+      <div class="hero-kpi"><div class="kpi-num">17–22%</div><div class="kpi-label">เป้าหมาย IRR</div></div>
+    </div>
+    <div class="hero-price-panel">
+      <div class="hero-price-label">ราคาขาย</div>
+      <div class="hero-price">฿2,500<span style="font-size:0.55em">M</span></div>
+      <div class="hero-price-sub">฿390,625 / ตร.ม. · ฿1.56 ล้าน / ตร.วา</div>
+      <div class="hero-yield" style="margin-top:0.75rem"><strong>2.88%</strong>ผลตอบแทนปัจจุบัน (Yield)</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-price-label">ราคาขาย</div>
+    <div class="hero-price">฿2,500<span style="font-size:0.55em">M</span></div>
+    <div class="hero-price-sub">฿390,625 / ตร.ม.</div>
+    <div class="hero-divider"></div>
+    <div class="hero-yield-r"><strong>2.88%</strong>ผลตอบแทนปัจจุบัน</div>
+  </div>
+</div>
+
+<div class="gold-rule"></div>
+
+<section id="overview">
+  <div class="section-tag">01 — ข้อมูลทรัพย์สิน</div>
+  <div class="section-title">แปลงมุมถนน<em>ที่ดีที่สุด</em><br>ใจกลางป่าตอง</div>
+  <div class="section-lead">ที่ดิน 4 ไร่ มุมถนนพระเมตตา (สาย 3 กอ) และซอยแสนสบาย หนึ่งในแปลง CBD ขนาดใหญ่แผ่นสุดท้ายในหาดป่าตอง หน้าถนนสองด้านยาว 80 เมตรต่อด้าน</div>
+
+  <div class="property-layout fade-in">
+    <div>
+      <div class="prop-facts">
+        <div class="prop-fact"><span class="fact-label">ขนาดที่ดิน</span><span class="fact-value gold">4 ไร่ · 6,400 ตร.ม.</span></div>
+        <div class="prop-fact"><span class="fact-label">เนื้อที่</span><span class="fact-value">1,600 ตร.วา (โฉนด)</span></div>
+        <div class="prop-fact"><span class="fact-label">ประเภทการใช้ที่ดิน</span><span class="fact-value">เขตพาณิชยกรรมพิเศษ</span></div>
+        <div class="prop-fact"><span class="fact-label">ลักษณะแปลง</span><span class="fact-value">มุมถนน ติดสองด้าน</span></div>
+        <div class="prop-fact"><span class="fact-label">ถนนด้านที่ 1</span><span class="fact-value">ถนนพระเมตตา (สาย 3 กอ)</span></div>
+        <div class="prop-fact"><span class="fact-label">ถนนด้านที่ 2</span><span class="fact-value">ซอยแสนสบาย</span></div>
+        <div class="prop-fact"><span class="fact-label">หน้าถนน</span><span class="fact-value">80 ม. × 80 ม.</span></div>
+        <div class="prop-fact"><span class="fact-label">ตรงข้าม</span><span class="fact-value">Best Western Patong Beach Hotel</span></div>
+        <div class="prop-fact"><span class="fact-label">รายได้ค่าเช่า/ปี</span><span class="fact-value gold">฿72,000,000</span></div>
+        <div class="prop-fact"><span class="fact-label">ราคาขาย</span><span class="fact-value gold">฿2,500,000,000</span></div>
+      </div>
+      <div class="note-box">
+        <strong>มูลค่าทำเล:</strong> ที่ดิน CBD ป่าตองมุมถนนซื้อขายที่ ฿350,000–฿500,000/ตร.ม. ในรอบที่ผ่านมา ราคา ฿390,625/ตร.ม. นี้อยู่ในช่วงที่เหมาะสมสำหรับนักลงทุนสถาบัน รายได้ ฿72 ล้าน/ปีช่วยรองรับต้นทุนถือครองระหว่างวางแผนพัฒนา
+      </div>
+    </div>
+    <div>
+      <div class="location-card">
+        <div class="location-title">ทำเลที่ตั้งเชิงกลยุทธ์</div>
+        <div class="location-item"><div class="loc-icon">🏨</div><div class="loc-text"><strong>ตรงข้าม Best Western Patong Beach Hotel</strong>มองเห็นได้จากสองทิศทาง ได้รับประโยชน์จากนักท่องเที่ยวที่ไหลเวียนต่อเนื่อง</div></div>
+        <div class="location-item"><div class="loc-icon">🌙</div><div class="loc-text"><strong>ถนนบางลา — ใกล้เดินถึง</strong>ศูนย์กลางแหล่งท่องเที่ยวยามค่ำคืนชื่อดังระดับโลก</div></div>
+        <div class="location-item"><div class="loc-icon">🛍</div><div class="loc-text"><strong>จังซีลอน ช้อปปิ้งเซ็นเตอร์</strong>ศูนย์การค้าหลักของภูมิภาค ระยะเดินได้</div></div>
+        <div class="location-item"><div class="loc-icon">🥊</div><div class="loc-text"><strong>สนามมวยบางลา</strong>สถานที่ท่องเที่ยวเชิงกีฬาอันโด่งดัง</div></div>
+        <div class="location-item"><div class="loc-icon">🛣</div><div class="loc-text"><strong>ทางด่วนสายใหม่ กะทู้–ป่าตอง</strong>เชื่อมต่อสนามบินและเกาะทั้งหมด</div></div>
+        <div class="location-item"><div class="loc-icon">✈</div><div class="loc-text"><strong>สนามบินนานาชาติภูเก็ต</strong>~30 นาที มีผู้โดยสารกว่า 14 ล้านคน/ปี</div></div>
+      </div>
+      <div class="map-visual">
+        <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <rect width="500" height="300" fill="#06111F"/>
+          <g stroke="rgba(201,168,76,0.05)" stroke-width="0.5">
+            <line x1="0" y1="60" x2="500" y2="60"/><line x1="0" y1="120" x2="500" y2="120"/>
+            <line x1="0" y1="180" x2="500" y2="180"/><line x1="0" y1="240" x2="500" y2="240"/>
+            <line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/>
+            <line x1="300" y1="0" x2="300" y2="300"/><line x1="400" y1="0" x2="400" y2="300"/>
+          </g>
+          <rect x="218" y="0" width="30" height="300" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+          <rect x="0" y="183" width="500" height="26" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+          <text x="233" y="38" fill="rgba(201,168,76,0.5)" font-size="8" font-family="Sarabun,sans-serif" text-anchor="middle" transform="rotate(90,233,38)">ถนนพระเมตตา</text>
+          <text x="250" y="198" fill="rgba(201,168,76,0.5)" font-size="8" font-family="Sarabun,sans-serif" text-anchor="middle">ซอยแสนสบาย</text>
+          <rect x="76" y="76" width="138" height="104" fill="rgba(201,168,76,0.18)" stroke="#C9A84C" stroke-width="1.5"/>
+          <text x="145" y="118" fill="#E8C97A" font-size="12" font-family="Cormorant Garamond,serif" text-anchor="middle" font-weight="600">ที่ดิน 4 ไร่</text>
+          <text x="145" y="135" fill="rgba(201,168,76,0.7)" font-size="9" font-family="Sarabun,sans-serif" text-anchor="middle">6,400 ตร.ม.</text>
+          <text x="145" y="150" fill="rgba(201,168,76,0.5)" font-size="8" font-family="Sarabun,sans-serif" text-anchor="middle">80ม. × 80ม.</text>
+          <circle cx="214" cy="180" r="5" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+          <g transform="translate(308,96)">
+            <rect x="0" y="0" width="100" height="36" fill="rgba(13,33,64,0.92)" stroke="rgba(201,168,76,0.3)" stroke-width="0.5" rx="2"/>
+            <text x="8" y="14" fill="#C9A84C" font-size="8" font-family="Sarabun,sans-serif" font-weight="500">Best Western</text>
+            <text x="8" y="27" fill="rgba(232,228,218,0.5)" font-size="7" font-family="Sarabun,sans-serif">Patong Beach Hotel</text>
+          </g>
+          <g transform="translate(308,150)"><rect x="0" y="0" width="90" height="24" fill="rgba(13,33,64,0.92)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5" rx="2"/><text x="8" y="16" fill="rgba(232,228,218,0.6)" font-size="7.5" font-family="Sarabun,sans-serif">ถนนบางลา →</text></g>
+          <g transform="translate(28,228)"><rect x="0" y="0" width="98" height="24" fill="rgba(13,33,64,0.92)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5" rx="2"/><text x="8" y="16" fill="rgba(232,228,218,0.6)" font-size="7.5" font-family="Sarabun,sans-serif">สนามมวยบางลา →</text></g>
+          <g transform="translate(455,22)">
+            <circle cx="0" cy="0" r="14" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+            <text x="0" y="-4" fill="#C9A84C" font-size="9" font-family="Sarabun,sans-serif" text-anchor="middle" font-weight="600">N</text>
+            <line x1="0" y1="2" x2="0" y2="9" stroke="rgba(232,228,218,0.3)" stroke-width="1"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scenarios">
+  <div class="section-tag">02 — รูปแบบการพัฒนา</div>
+  <div class="section-title"><em>4 รูปแบบ</em>สร้างผลตอบแทน<br>ที่เหนือกว่า</div>
+  <div class="section-lead">แต่ละรูปแบบวิเคราะห์ตาม GFA ปัจจุบัน และทดสอบกับกฎหมายความสูง 60 เมตร Mixed-Use Tower ให้ผลตอบแทน IRR สูงสุดบนฐานความเสี่ยงที่สมดุล</div>
+  <div class="scenarios-grid fade-in">
+    <div class="scenario-card featured">
+      <span class="sc-badge rec">★ แนะนำ</span>
+      <div class="sc-icon">🏙</div>
+      <div class="sc-name">Mixed-Use Tower</div>
+      <div class="sc-gfa">F1–F3: ค้าปลีก · F4–F10: โรงแรม · F11–F15: เซอร์วิสอพาร์ตเมนต์<br>GFA (กฎหมาย 60 ม.): <strong>~33,600 ตร.ม.</strong></div>
+      <div class="sc-desc">ใช้ประโยชน์ GFA สูงสุด รายได้หลากหลายจากค้าปลีก โรงแรม และที่พักอาศัย เหมาะสำหรับแบรนด์โรงแรมระดับสากล เช่น Marriott, Hyatt, Hilton</div>
+      <div class="sc-metrics">
+        <div><div class="sc-metric-lbl">IRR (10 ปี)</div><div class="sc-metric-val">17–22%</div></div>
+        <div><div class="sc-metric-lbl">ROIC</div><div class="sc-metric-val">7.2%</div></div>
+        <div><div class="sc-metric-lbl">กำไรสุทธิ</div><div class="sc-metric-val">41%</div></div>
+      </div>
+    </div>
+    <div class="scenario-card">
+      <span class="sc-badge alt">IRR สูงสุด</span>
+      <div class="sc-icon">🏢</div>
+      <div class="sc-name">คอนโดมิเนียม + ค้าปลีก</div>
+      <div class="sc-gfa">Luxury Branded Residences 220–280 ยูนิต + ค้าปลีกชั้นล่าง<br>GFA (กฎหมาย 60 ม.): <strong>~30,700 ตร.ม.</strong></div>
+      <div class="sc-desc">IRR สูงสุดจากการขายยูนิต ความต้องการสูงจากนักลงทุนไทยและต่างชาติ เหมาะสำหรับผู้พัฒนาที่มีฐาน Pre-Sales พร้อม</div>
+      <div class="sc-metrics">
+        <div><div class="sc-metric-lbl">IRR (10 ปี)</div><div class="sc-metric-val">20–28%</div></div>
+        <div><div class="sc-metric-lbl">ROIC</div><div class="sc-metric-val">—</div></div>
+        <div><div class="sc-metric-lbl">กำไรสุทธิ</div><div class="sc-metric-val">29%</div></div>
+      </div>
+    </div>
+    <div class="scenario-card">
+      <span class="sc-badge alt">Branding</span>
+      <div class="sc-icon">🏨</div>
+      <div class="sc-name">โรงแรม 5 ดาว</div>
+      <div class="sc-gfa">200–260 ห้อง · สระว่ายน้ำดาดฟ้า · สปา · F&B · บอลรูม<br>GFA (กฎหมาย 60 ม.): <strong>~30,000 ตร.ม.</strong></div>
+      <div class="sc-desc">ADR พรีเมียมในตลาดที่ Supply ขาดแคลน ตรงข้าม Best Western — โอกาสสร้างแบรนด์ Luxury ที่แตกต่างชัดเจน</div>
+      <div class="sc-metrics">
+        <div><div class="sc-metric-lbl">IRR (10 ปี)</div><div class="sc-metric-val">14–18%</div></div>
+        <div><div class="sc-metric-lbl">ROIC</div><div class="sc-metric-val">6.0%</div></div>
+        <div><div class="sc-metric-lbl">กำไรสุทธิ</div><div class="sc-metric-val">40%</div></div>
+      </div>
+    </div>
+    <div class="scenario-card">
+      <span class="sc-badge alt">ถือครองระยะยาว</span>
+      <div class="sc-icon">🌿</div>
+      <div class="sc-name">ถือครองที่ดิน + ค่าเช่า</div>
+      <div class="sc-gfa">รับค่าเช่า ฿72 ล้าน/ปีต่อเนื่อง · รอกฎหมายความสูง 60 ม. มีผลบังคับ<br>ไม่ต้องใช้เงินทุนพัฒนาเพิ่ม</div>
+      <div class="sc-desc">รายได้สม่ำเสมอระหว่างรอจังหวะดีที่สุด หากกฎหมายผ่าน มูลค่าที่ดินอาจเพิ่ม ฿800–1,200 ล้านทันที</div>
+      <div class="sc-metrics">
+        <div><div class="sc-metric-lbl">IRR</div><div class="sc-metric-val">8–10%</div></div>
+        <div><div class="sc-metric-lbl">Yield</div><div class="sc-metric-val">2.88%</div></div>
+        <div><div class="sc-metric-lbl">กำไรสุทธิ</div><div class="sc-metric-val">83%</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="financials">
+  <div class="section-tag">03 — แบบจำลองทางการเงิน</div>
+  <div class="section-title"><em>ตัวเลข</em>บอกทุกอย่าง</div>
+  <div class="section-lead">แบบจำลองการเงินครบถ้วนทั้ง 4 รูปแบบ วิเคราะห์ ROIC, IRR และ Net Profit Margin บนขอบเขต 10 ปี</div>
+  <div class="fin-section fade-in">
+    <div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>รูปแบบการพัฒนา</th>
+              <th>เงินลงทุน<br>(ล้านบาท)</th>
+              <th>EBITDA/ปี</th>
+              <th>ROIC</th>
+              <th>IRR 10ปี</th>
+              <th>NPM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="best-row">
+              <td><strong style="color:#E8C97A">Mixed-Use Tower ★</strong></td>
+              <td class="num">4,700</td>
+              <td class="num highlight">฿340M</td>
+              <td class="num highlight">7.2%</td>
+              <td class="num highlight">17–22%</td>
+              <td class="num highlight">41%</td>
+            </tr>
+            <tr>
+              <td>คอนโดมิเนียม + ค้าปลีก</td>
+              <td class="num">4,500</td>
+              <td class="num">GDV ฿3,200M</td>
+              <td class="num">—</td>
+              <td class="num">20–28%</td>
+              <td class="num">29%</td>
+            </tr>
+            <tr>
+              <td>โรงแรม 5 ดาว</td>
+              <td class="num">4,300</td>
+              <td class="num">฿260M</td>
+              <td class="num">6.0%</td>
+              <td class="num">14–18%</td>
+              <td class="num">40%</td>
+            </tr>
+            <tr>
+              <td>Boutique Lifestyle</td>
+              <td class="num">3,900</td>
+              <td class="num">฿175M</td>
+              <td class="num">4.5%</td>
+              <td class="num">12–16%</td>
+              <td class="num">42%</td>
+            </tr>
+            <tr>
+              <td>ถือครอง (ค่าเช่า)</td>
+              <td class="num">2,500</td>
+              <td class="num">฿60M</td>
+              <td class="num">2.88%</td>
+              <td class="num">8–10%</td>
+              <td class="num">83%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-hint">← ปัดซ้าย-ขวา เพื่อดูตารางทั้งหมด →</div>
+      <div class="note-box" style="margin-top:1rem">
+        <strong>ข้อสรุปของ CFO:</strong> Mixed-Use Tower ให้ ROIC และ EBITDA สูงกว่าโรงแรมเดี่ยว โดยไม่มีความเสี่ยง Pre-Sales เหมือนคอนโดมิเนียม สำหรับนักลงทุนที่ต้องการ IRR 15%+ พร้อมกระจายรายได้ รูปแบบนี้คือทางเลือกที่เหมาะสมที่สุด
+      </div>
+    </div>
+    <div>
+      <div style="font-size:12px;color:var(--gold);margin-bottom:1.25rem;letter-spacing:1px">เปรียบเทียบ IRR ทุกรูปแบบ</div>
+      <div class="irr-chart" id="irrChart">
+        <div class="irr-item">
+          <div class="irr-header"><span class="irr-name">คอนโดมิเนียม + ค้าปลีก</span><span class="irr-value">~24%</span></div>
+          <div class="irr-track"><div class="irr-fill" data-width="100%"></div></div>
+        </div>
+        <div class="irr-item">
+          <div class="irr-header"><span class="irr-name">Mixed-Use Tower ★</span><span class="irr-value">~19.5%</span></div>
+          <div class="irr-track"><div class="irr-fill" data-width="81%"></div></div>
+        </div>
+        <div class="irr-item">
+          <div class="irr-header"><span class="irr-name">โรงแรม 5 ดาว</span><span class="irr-value">~16%</span></div>
+          <div class="irr-track"><div class="irr-fill" data-width="67%"></div></div>
+        </div>
+        <div class="irr-item">
+          <div class="irr-header"><span class="irr-name">Boutique Lifestyle</span><span class="irr-value">~14%</span></div>
+          <div class="irr-track"><div class="irr-fill" data-width="58%"></div></div>
+        </div>
+        <div class="irr-item">
+          <div class="irr-header"><span class="irr-name">ถือครองที่ดิน (ค่าเช่า)</span><span class="irr-value">~9%</span></div>
+          <div class="irr-track"><div class="irr-fill" data-width="37%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="height">
+  <div class="section-tag">04 — ตัวเร่งมูลค่าจากกฎหมาย</div>
+  <div class="section-title">กำไรจาก<em>ผังเมือง 60 เมตร</em></div>
+  <div class="section-lead">ร่างกฎหมายผังเมืองจะเพิ่มความสูงอาคารสูงสุดเป็น 60 เมตร การซื้อก่อนกฎหมายมีผลบังคับใช้คือการล็อกราคาวันนี้พร้อมรับกำไรจากผังเมือง 100% — กลยุทธ์ Regulatory Arbitrage แบบคลาสสิก</div>
+  <div class="height-compare fade-in">
+    <div class="height-card height-before">
+      <div class="h-label">กฎหมายปัจจุบัน</div>
+      <div class="h-val">~23<span class="h-unit">ม.</span></div>
+      <div class="h-sub">ราว 6–7 ชั้น</div>
+      <div class="h-gfa">GFA ~15,360 ตร.ม.</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:0.5rem">6 ชั้น × แผ่นพื้น ~2,560 ตร.ม.</div>
+    </div>
+    <div class="height-card height-after">
+      <div class="h-label">ความสูงใหม่ที่เสนอ</div>
+      <div class="h-val gold">60<span class="h-unit">ม.</span></div>
+      <div class="h-sub">~15 ชั้น · ศักยภาพเต็มรูปแบบ</div>
+      <div class="h-gfa">GFA ~33,600 ตร.ม.</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:0.5rem">รูปแบบ Mixed-Use ที่ปรับให้เหมาะสม</div>
+    </div>
+  </div>
+  <div class="h-uplift fade-in">
+    <div class="h-uplift-arrow">+119%</div>
+    <div class="h-uplift-text">
+      <strong>GFA เพิ่มขึ้นเมื่อกฎหมายมีผล</strong>
+      จาก ~15,360 ตร.ม. เป็น ~33,600 ตร.ม. — เพิ่มพื้นที่ก่อสร้างเกือบเท่าตัวบนพื้นที่เดิม มูลค่าการพัฒนาที่เพิ่มขึ้นประมาณ ฿800–1,200 ล้านบาท ผู้ซื้อวันนี้รับกำไรจากผังเมืองนี้เต็ม 100%
+    </div>
+  </div>
+</section>
+
+<section id="risk">
+  <div class="section-tag">05 — การประเมินความเสี่ยง</div>
+  <div class="section-title"><em>ระบุความเสี่ยง</em><br>กำหนดมาตรการป้องกัน</div>
+  <div class="section-lead">ประเมินความเสี่ยง 6 มิติ สำหรับการพัฒนาโครงการใน CBD ป่าตอง ตามสภาพตลาดปัจจุบัน</div>
+  <div class="risk-grid fade-in">
+    <div class="risk-item">
+      <span class="risk-level low">ต่ำมาก</span>
+      <div class="risk-name">ความเสี่ยงด้านทำเล</div>
+      <div class="risk-desc">CBD ป่าตอง — แปลงมุมถนนที่หาทดแทนไม่ได้ในตลาดแหล่งท่องเที่ยวชั้นนำเอเชียตะวันออกเฉียงใต้</div>
+    </div>
+    <div class="risk-item">
+      <span class="risk-level low">ต่ำ</span>
+      <div class="risk-name">อุปสงค์การท่องเที่ยว</div>
+      <div class="risk-desc">ภูเก็ตรองรับนักท่องเที่ยวต่างชาติกว่า 14 ล้านคนในปี 2567 แนวโน้มฟื้นตัวต่อเนื่อง นโยบายรัฐสนับสนุนชัดเจน</div>
+    </div>
+    <div class="risk-item">
+      <span class="risk-level low">ต่ำ</span>
+      <div class="risk-name">สภาพคล่อง</div>
+      <div class="risk-desc">รายได้ค่าเช่า ฿72 ล้าน/ปี ดูดซับต้นทุนถือครองทั้งหมด ทรัพย์สินจ่ายค่าตัวเองได้ระหว่างรอแผนพัฒนา</div>
+    </div>
+    <div class="risk-item">
+      <span class="risk-level med">ปานกลาง</span>
+      <div class="risk-name">ความเสี่ยงด้านกฎหมาย</div>
+      <div class="risk-desc">กฎหมาย 60 ม. ยังรอผลบังคับใช้ แต่ผลตอบแทนไม่สมมาตร — กรณีแย่สุดคือโซนปัจจุบัน กรณีดีสุดคือ GFA +119%</div>
+    </div>
+    <div class="risk-item">
+      <span class="risk-level med">ปานกลาง</span>
+      <div class="risk-name">ความเสี่ยงก่อสร้าง</div>
+      <div class="risk-desc">ต้นทุนวัสดุและแรงงานมีแนวโน้มสูงขึ้น บริหารด้วยสัญญาก่อสร้างราคาคงที่และแผนการก่อสร้างแบบเป็นช่วง</div>
+    </div>
+    <div class="risk-item">
+      <span class="risk-level high">ต้องติดตาม</span>
+      <div class="risk-name">โครงสร้างเงินทุน</div>
+      <div class="risk-desc">เงินลงทุนรวมกว่า ฿4,000 ล้าน ต้องการโครงสร้าง Debt/Equity ที่แข็งแกร่ง แนะนำ LTV ไม่เกิน 50%</div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="section-tag">06 — แผนดำเนินการ</div>
+  <div class="section-title"><em>เส้นทางชัดเจน</em><br>สู่การสร้างมูลค่า</div>
+  <div class="section-lead">แผนพัฒนา 54 เดือน ตั้งแต่ซื้อที่ดินจนถึงตั้งรายได้เต็มที่ พร้อมจุดควบคุมการลงทุนแต่ละระยะ</div>
+  <div class="timeline fade-in">
+    <div class="tl-line"></div>
+    <div class="tl-item">
+      <div class="tl-date">ทันที<br>— เดือน 6</div>
+      <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-date-mobile">ทันที — เดือน 6</div>
+        <div class="tl-title">ซื้อที่ดิน & ตรวจสอบสถานะ</div>
+        <div class="tl-desc">ตรวจสอบโฉนด, ทดสอบดิน, EIA เบื้องต้น, โครงสร้างทางกฎหมาย (บริษัทไทย/BOI/FBA), กำหนด Brief สถาปนิก รักษารายได้ค่าเช่า ฿72 ล้าน/ปีต่อเนื่อง</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">เดือน 6<br>— เดือน 18</div>
+      <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-date-mobile">เดือน 6 — เดือน 18</div>
+        <div class="tl-title">ออกแบบแนวคิด & ขออนุญาต</div>
+        <div class="tl-desc">ออกแบบแบบแนวคิดพร้อมปรับ FAR และความสูง, ยื่น EIA, ขออนุญาตก่อสร้าง, เจรจา LOI กับแบรนด์โรงแรมระดับสากล</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">เดือน 18<br>— เดือน 30</div>
+      <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-date-mobile">เดือน 18 — เดือน 30</div>
+        <div class="tl-title">ระดมทุน & Pre-Commitment</div>
+        <div class="tl-desc">จัดหา Equity และ Project Finance (LTV ≤50%), เปิด Pre-Sales หรือ Anchor Lease, ตั้งเป้า Pre-Commitment 30% ก่อนเริ่มก่อสร้าง</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">เดือน 30<br>— เดือน 54</div>
+      <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-date-mobile">เดือน 30 — เดือน 54</div>
+        <div class="tl-title">ระยะก่อสร้าง</div>
+        <div class="tl-desc">ก่อสร้าง 24 เดือน Mixed-Use อาคาร ส่งมอบเป็นระยะ: เปิด Podium ค้าปลีกก่อน ตามด้วยโรงแรมและที่พักอาศัย หน้าถนน 2 ด้านช่วยการเข้าถึงพื้นที่ก่อสร้าง</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">เดือน 54+</div>
+      <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-date-mobile">เดือน 54+</div>
+        <div class="tl-title">ตั้งรายได้เต็มที่ & Exit</div>
+        <div class="tl-desc">บรรลุอัตราการเข้าพักและรายได้เสถียร (12–18 เดือนหลังเปิด) ทางเลือก Exit: ขายให้ REIT หรือนักลงทุนสถาบัน (Cap Rate 6–7%), จดทะเบียน REIT ใน SET หรือถือครองระยะยาว</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="verdict-section">
+  <div class="verdict-glow"></div>
+  <div class="verdict-eyebrow">บทสรุปจาก CFO · สรุปคณะกรรมการลงทุน</div>
+  <div class="verdict-title">โอกาส<em>ประวัติศาสตร์</em><br>ที่ไม่ควรพลาด</div>
+  <div class="verdict-desc">หนึ่งในแปลง CBD มุมถนนขนาดใหญ่แผ่นสุดท้ายในป่าตอง การผสมผสานระหว่างรายได้ทันที, ศักยภาพจากกฎหมายความสูง และทำเลระดับโลก สร้างมูลค่าสามชั้นที่หาได้ยากยิ่งในอสังหาริมทรัพย์ไทย</div>
+  <div class="verdict-stats">
+    <div class="v-stat"><div class="v-num">17–22%</div><div class="v-lbl">เป้าหมาย IRR</div></div>
+    <div class="v-stat"><div class="v-num">฿72M</div><div class="v-lbl">รายได้ปีแรก</div></div>
+    <div class="v-stat"><div class="v-num">+119%</div><div class="v-lbl">ศักยภาพ GFA</div></div>
+    <div class="v-stat"><div class="v-num">฿2,500M</div><div class="v-lbl">ราคาซื้อ</div></div>
+  </div>
+  <div class="verdict-rec">ซื้อทันที — แนะนำอย่างยิ่ง</div>
+</div>
+
+<div class="contact-section" id="contact">
+  <div class="contact-layout">
+    <div>
+      <div class="contact-logo">Joe Collection</div>
+      <div class="contact-tagline">อสังหาริมทรัพย์พรีเมียม · ภูเก็ต ประเทศไทย</div>
+      <div class="contact-divider"></div>
+      <div class="contact-info-list">
+        <div class="contact-info-item"><span class="ci-label">ติดต่อ</span><span class="ci-value">มนต์ทน มหากิจดำรงนุกูล</span></div>
+        <div class="contact-info-item"><span class="ci-label">มือถือ</span><span class="ci-value"><a href="tel:+66806578387" style="color:var(--text-light);text-decoration:none">+66 80-657-8387</a></span></div>
+        <div class="contact-info-item"><span class="ci-label">อีเมล</span><span class="ci-value"><a href="mailto:joecollection.m@gmail.com" style="color:var(--text-light);text-decoration:none">joecollection.m@gmail.com</a></span></div>
+        <div class="contact-info-item"><span class="ci-label">ราคาขาย</span><span class="ci-value" style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:clamp(18px,4vw,22px)">฿2,500,000,000</span></div>
+      </div>
+    </div>
+    <div>
+      <div style="background:rgba(201,168,76,0.06);border:0.5px solid var(--border-gold);padding:1.75rem;position:relative">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)"></div>
+        <div style="font-size:11px;letter-spacing:2px;color:var(--gold);margin-bottom:1.25rem;text-transform:uppercase">สรุปข้อมูลทรัพย์สิน</div>
+        <div class="summary-grid">
+          <div class="summary-box"><div class="summary-box-val">4 ไร่</div><div class="summary-box-lbl">ขนาดที่ดิน</div></div>
+          <div class="summary-box"><div class="summary-box-val">6,400</div><div class="summary-box-lbl">ตร.ม. รวม</div></div>
+          <div class="summary-box"><div class="summary-box-val">฿72M</div><div class="summary-box-lbl">รายได้ต่อปี</div></div>
+          <div class="summary-box"><div class="summary-box-val">มุมถนน</div><div class="summary-box-lbl">ติดถนน 2 ด้าน</div></div>
+        </div>
+      </div>
+      <div class="disclaimer">เอกสารนี้จัดทำขึ้นเพื่อนำเสนอแก่นักลงทุนที่มีคุณสมบัติเหมาะสมเท่านั้น ตัวเลขการเงินทั้งหมดเป็นการประมาณการตามข้อมูลตลาดและสมมติฐาน ณ วันที่จัดทำ มิได้เป็นการรับประกันผลตอบแทน นักลงทุนควรดำเนินการ Due Diligence อย่างอิสระและขอคำปรึกษาจากผู้เชี่ยวชาญก่อนตัดสินใจลงทุน</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── Hamburger menu ── */
+function toggleMenu(){
+  var m=document.getElementById('mobileMenu');
+  var h=document.getElementById('hamburger');
+  m.classList.toggle('open');
+  var open=m.classList.contains('open');
+  h.children[0].style.transform=open?'rotate(45deg) translate(5px,5px)':'';
+  h.children[1].style.opacity=open?'0':'1';
+  h.children[2].style.transform=open?'rotate(-45deg) translate(5px,-5px)':'';
+}
+function closeMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
+  var h=document.getElementById('hamburger');
+  h.children[0].style.transform=''; h.children[1].style.opacity='1'; h.children[2].style.transform='';
+}
+
+/* ── Scroll fade-in ── */
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(function(el){ obs.observe(el); });
+
+/* ── IRR bar animation ── */
+var irrObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.irr-fill').forEach(function(b){ b.style.width=b.getAttribute('data-width'); });
+    }
+  });
+},{threshold:0.2});
+var irrEl=document.getElementById('irrChart');
+if(irrEl) irrObs.observe(irrEl);
+
+/* ── Mobile: show tl-date inside content ── */
+(function(){
+  var items=document.querySelectorAll('.tl-item');
+  items.forEach(function(item){
+    var dateEl=item.querySelector('.tl-date');
+    var mobileEl=item.querySelector('.tl-date-mobile');
+    if(dateEl && mobileEl) mobileEl.textContent=dateEl.innerText.replace('\n',' ');
+  });
+})();
+</script>
+</body>
+</html>
